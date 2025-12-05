@@ -1,0 +1,6 @@
+[submodule "hello"]
+	path = hello
+	url = ./hello
+[submodule "cloned_hello"]
+	path = cloned_hello
+	url = ./cloned_hello
