@@ -25,6 +25,7 @@ work/
 ├── 11_local_remote_repositories.md        # Exercise 11: Working with remotes
 ├── 12_bare_repositories.md                # Exercise 12: Bare repositories
 ├── hello/                                 # Practice repository (submodule)
+├── hello.git/                             # Bare repository
 └── cloned_hello/                          # Cloned practice repository (submodule)
 ```
 
