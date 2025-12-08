@@ -83,7 +83,8 @@ Install and configure Git with proper username and email for commit attribution.
 
 3. **Configuration Verification:**
    - Always verify settings after configuration
-   - Use `git config --list` to see all settings
+   - Use `git config --list` to see all settings (local config)
+   - Use `git config --global --list` to see all settings (global config)
    - Use `git config <key>` to see specific setting
 
 ### Outcome
@@ -357,7 +358,8 @@ Learn to navigate between commits using `git checkout` or `git switch`. Understa
    - Understood I can jump to any commit
 
 4. **Returned to Latest Version:**
-   - Used `git checkout main` (branch name, not hash)
+   - Used `git checkout main` or `git switch main` (branch name, not hash)
+   - `git switch` is the newer, recommended command (introduced in Git 2.23)
    - Returned to normal state (HEAD attached to main)
    - File restored to latest version
 
@@ -394,7 +396,7 @@ Learn to navigate between commits using `git checkout` or `git switch`. Understa
     - Original commits are still there, untouched
 
 - **Challenge 4:** Knowing when to use hash vs branch name
-  - **Problem:** Sometimes we use hash, sometimes branch name?
+  - **Problem:** Sometimes we use hash, sometimes branch name
   - **Solution:** Depends on what you want to do
   - **Lesson Learned:**
     - Use hash to view specific historical commit
@@ -403,10 +405,13 @@ Learn to navigate between commits using `git checkout` or `git switch`. Understa
 
 ### Key Concepts Learned
 
-1. **Git Checkout:**
-   - Primary purpose: Switch between branches or commits
-   - Changes what's in your working directory
-   - Doesn't destroy or modify commits
+1. **Git Checkout vs Git Switch:**
+   - **git checkout:** Traditional command with multiple purposes (switch branches, restore files)
+   - **git switch:** Newer command (Git 2.23+) specifically for switching branches/commits
+   - `git switch` is more intuitive and recommended for modern workflows
+   - `git switch --detach <hash>` makes detached HEAD state explicit
+   - Both change what's in your working directory
+   - Neither destroys or modifies commits
 
 2. **HEAD Pointer:**
    - HEAD = "You are here" marker
@@ -432,9 +437,9 @@ Learn to navigate between commits using `git checkout` or `git switch`. Understa
    - Checkout updates working directory to match a commit
 
 6. **Two Ways to Reference Commits:**
-   - By hash: `git checkout a1b2c3d` (specific commit)
-   - By branch: `git checkout main` (latest commit on branch)
-   - By tag: `git checkout v1.0` (we'll learn this next!)
+   - By hash: `git checkout a1b2c3d` or `git switch --detach a1b2c3d` (specific commit)
+   - By branch: `git checkout main` or `git switch main` (latest commit on branch)
+   - By tag: `git checkout v1.0` or `git switch --detach v1.0` (we'll learn this next!)
 
 ### Visual Understanding
 ```
@@ -619,7 +624,12 @@ When I checkout v1:
 ### Important Notes
 
 - **Tags don't move:** Once created, they stay on that commit forever (unless deleted)
-- **Deleting tags:** `git tag -d tagname` (local), `git push origin :tagname` (remote)
+- **Deleting tags:**
+  - Local: `git tag -d tagname`
+  - Remote (traditional): `git push origin :tagname`
+  - Remote (modern): `git push origin --delete tagname` (recommended)
+  - The `:tagname` syntax means "push nothing to tagname", effectively deleting it
+  - The `--delete` flag is more explicit and easier to understand
 - **Listing tags:** `git tag` (all), `git tag -l "v1.*"` (pattern match)
 - **Tag info:** `git show v1` shows the tagged commit details
 
@@ -895,7 +905,7 @@ After git commit --amend:
    - Use `git log --oneline --all` to see everything
 
 ### Outcome
-✅ Mastered undoing changes at all stages of Git workflow. Understand the critical difference between revert (safe) and reset (dangerous). Learned that references (branches, tags, reflog) keep commits alive during garbage collection. Can fix mistakes confidently while preserving history when needed. Configured line endings properly for WSL environment.
+✅ Mastered undoing changes at all stages of Git workflow. Understand the critical difference between revert (safe) and reset (dangerous). Learned that references (branches, tags, reflog) keep commits alive during garbage collection. Can fix mistakes confidently while preserving history when needed. 
 
 ---
 
@@ -916,7 +926,7 @@ Learn to move files using Git commands while preserving history. Understand the 
 2. **Moved hello.sh Using git mv:**
    - Used `git mv hello.sh lib/hello.sh`
    - Git tracks this as a rename, preserving file history
-   - Staged automatically (move is already in staging area)
+   - Staged automatically (hello.sh is already in staging area)
 
 3. **Committed the Move:**
    - Committed with descriptive message
@@ -1489,7 +1499,6 @@ See detailed commands in [09_branching.md](09_branching.md)
 3. **HEAD Pointer:**
    - Points to current branch (usually)
    - Stored in `.git/HEAD`
-   - Content: `ref: refs/heads/branchname`
    - When you commit, HEAD's branch moves forward
 
 4. **Branch Creation Commands:**
@@ -1515,7 +1524,7 @@ See detailed commands in [09_branching.md](09_branching.md)
 7. **Comparing Branches:**
    - `git diff branch1 branch2` - Show all differences
    - `git diff branch1 branch2 -- file` - Specific file
-   - `git show branch:file` - View file from branch
+   - `git show branch:file` - View file from specific branch
    - `git log branch1..branch2` - Commits in branch2 not in branch1
 
 8. **Visualizing Branches:**
