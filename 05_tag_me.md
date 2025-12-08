@@ -80,6 +80,29 @@ git tag -a v1.0 -m "Release version 1.0"
 
 ---
 
+## Deleting Tags
+
+### Delete Local Tag
+```bash
+git tag -d tagname
+```
+
+### Delete Remote Tag
+
+**Traditional method:**
+```bash
+git push origin :tagname
+```
+
+**Modern method (recommended):**
+```bash
+git push origin --delete tagname
+```
+
+**Note:** The traditional `:tagname` syntax means "push nothing to tagname" on the remote, effectively deleting it. The modern `--delete` flag is more explicit and easier to understand.
+
+---
+
 ## Command Summary Table
 
 | Command | Purpose |
@@ -96,5 +119,8 @@ git tag -a v1.0 -m "Release version 1.0"
 | `git tag -l "v*"` | List tags with pattern |
 | `git show v1` | Show tag details |
 | `git tag -a v1.0 -m "Release version 1.0"` | Create annotated tag |
+| `git tag -d tagname` | Delete local tag |
+| `git push origin :tagname` | Delete remote tag (traditional) |
+| `git push origin --delete tagname` | Delete remote tag (modern, recommended) |
 
 ---
