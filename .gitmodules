@@ -1,6 +1,6 @@
 [submodule "hello"]
 	path = hello
-	url = ./hello
+	url = https://platform.zone01.gr/git/tvairakt/hello.git
 [submodule "cloned_hello"]
 	path = cloned_hello
-	url = ./cloned_hello
+	url = https://platform.zone01.gr/git/tvairakt/cloned_hello.git
